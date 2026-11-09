@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/features/cooker/presentation/cubit/cooker_cubit.dart';
 import 'package:grainly/features/cooker/presentation/cubit/cooker_state.dart';
@@ -22,16 +22,16 @@ class CookerInfoRow extends StatelessWidget {
               Expanded(
                 child: InfoPill(
                   icon: Icons.thermostat_rounded,
-                  label: AppStrings.innerTemp,
-                  value: '${snapshot.temperature.round()}°C',
+                  label: context.s.innerTemp,
+                  value: context.s.temperature(snapshot.temperature),
                 ),
               ),
               context.sp.md.w,
               Expanded(
                 child: InfoPill(
                   icon: Icons.bolt_rounded,
-                  label: AppStrings.power,
-                  value: '${snapshot.powerWatts} W',
+                  label: context.s.power,
+                  value: context.s.watts(snapshot.powerWatts),
                 ),
               ),
             ],

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 
@@ -17,7 +17,7 @@ class NotificationsSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
-        padding: EdgeInsets.fromLTRB(
+        padding: EdgeInsetsDirectional.fromSTEB(
           context.sp.lg,
           0,
           context.sp.lg,
@@ -27,25 +27,25 @@ class NotificationsSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(AppStrings.notifications, style: context.text.titleLarge),
+            Text(context.s.notifications, style: context.text.titleLarge),
             context.sp.md.h,
-            const _NotificationTile(
+            _NotificationTile(
               icon: Icons.check_circle_rounded,
-              title: AppStrings.notifReadyTitle,
-              body: AppStrings.notifReadyBody,
-              time: AppStrings.notifReadyTime,
+              title: context.s.notifReadyTitle,
+              body: context.s.notifReadyBody,
+              time: context.s.notifReadyTime,
             ),
-            const _NotificationTile(
+            _NotificationTile(
               icon: Icons.system_update_rounded,
-              title: AppStrings.notifFirmwareTitle,
-              body: AppStrings.notifFirmwareBody,
-              time: AppStrings.notifFirmwareTime,
+              title: context.s.notifFirmwareTitle,
+              body: context.s.notifFirmwareBody,
+              time: context.s.notifFirmwareTime,
             ),
-            const _NotificationTile(
+            _NotificationTile(
               icon: Icons.waving_hand_rounded,
-              title: AppStrings.notifWelcomeTitle,
-              body: AppStrings.notifWelcomeBody,
-              time: AppStrings.notifWelcomeTime,
+              title: context.s.notifWelcomeTitle,
+              body: context.s.notifWelcomeBody,
+              time: context.s.notifWelcomeTime,
             ),
           ],
         ),

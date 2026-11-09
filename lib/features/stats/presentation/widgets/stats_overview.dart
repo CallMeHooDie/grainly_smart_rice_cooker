@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
-import 'package:grainly/core/utils/formatters.dart';
 import 'package:grainly/core/widgets/surface_card.dart';
 import 'package:grainly/features/history/domain/entities/cook_entry.dart';
 import 'package:grainly/features/history/presentation/cubit/history_cubit.dart';
@@ -33,8 +32,8 @@ class StatsOverview extends StatelessWidget {
                     Expanded(
                       child: SummaryCard(
                         icon: Icons.rice_bowl_rounded,
-                        value: '${stats.meals}',
-                        label: AppStrings.statMeals,
+                        value: context.s.integer(stats.meals),
+                        label: context.s.statMeals,
                         highlighted: true,
                       ),
                     ),
@@ -42,16 +41,16 @@ class StatsOverview extends StatelessWidget {
                     Expanded(
                       child: SummaryCard(
                         icon: Icons.bolt_rounded,
-                        value: Formatters.kwh(stats.energyKwh),
-                        label: AppStrings.statEnergy,
+                        value: context.s.decimal(stats.energyKwh),
+                        label: context.s.statEnergy,
                       ),
                     ),
                     context.sp.md.w,
                     Expanded(
                       child: SummaryCard(
                         icon: Icons.timer_outlined,
-                        value: '${stats.averageMinutes}',
-                        label: AppStrings.statAverage,
+                        value: context.s.integer(stats.averageMinutes),
+                        label: context.s.statAverage,
                       ),
                     ),
                   ],
@@ -62,11 +61,11 @@ class StatsOverview extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(AppStrings.mealsCooked, style: text.titleMedium),
+                      Text(context.s.mealsCooked, style: text.titleMedium),
                       Text(
                         period == StatsPeriod.week
-                            ? AppStrings.last7Days
-                            : AppStrings.last4Weeks,
+                            ? context.s.last7Days
+                            : context.s.last4Weeks,
                         style: text.bodySmall?.copyWith(
                           color: scheme.onSurfaceVariant,
                         ),

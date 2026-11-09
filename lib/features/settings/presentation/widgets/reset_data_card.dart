@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/core/widgets/surface_card.dart';
@@ -12,20 +12,21 @@ class ResetDataCard extends StatelessWidget {
   Future<void> _confirmAndReset(BuildContext context) async {
     final history = context.read<HistoryCubit>();
     final messenger = ScaffoldMessenger.of(context);
+    final demoReset = context.s.demoReset;
 
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text(AppStrings.resetConfirmTitle),
-        content: const Text(AppStrings.resetConfirmBody),
+        title: Text(context.s.resetConfirmTitle),
+        content: Text(context.s.resetConfirmBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text(AppStrings.cancel),
+            child: Text(context.s.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text(AppStrings.reset),
+            child: Text(context.s.reset),
           ),
         ],
       ),
@@ -35,7 +36,7 @@ class ResetDataCard extends StatelessWidget {
     history.reset();
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text(AppStrings.demoReset)));
+      ..showSnackBar(SnackBar(content: Text(demoReset)));
   }
 
   @override
@@ -66,9 +67,9 @@ class ResetDataCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(AppStrings.resetDemo, style: text.titleSmall),
+                Text(context.s.resetDemo, style: text.titleSmall),
                 Text(
-                  AppStrings.resetDemoInfo,
+                  context.s.resetDemoInfo,
                   style: text.bodySmall?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),

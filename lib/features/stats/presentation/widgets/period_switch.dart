@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_gradients.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/features/stats/domain/activity_stats.dart';
@@ -26,7 +26,7 @@ class PeriodSwitch extends StatelessWidget {
             children: [
               Expanded(
                 child: _Segment(
-                  label: AppStrings.week,
+                  label: context.s.week,
                   selected: period == StatsPeriod.week,
                   onTap: () =>
                       context.read<StatsCubit>().select(StatsPeriod.week),
@@ -34,7 +34,7 @@ class PeriodSwitch extends StatelessWidget {
               ),
               Expanded(
                 child: _Segment(
-                  label: AppStrings.month,
+                  label: context.s.month,
                   selected: period == StatsPeriod.month,
                   onTap: () =>
                       context.read<StatsCubit>().select(StatsPeriod.month),

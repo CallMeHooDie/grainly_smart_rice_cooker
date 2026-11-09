@@ -4,6 +4,7 @@ import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/core/widgets/surface_card.dart';
 import 'package:grainly/features/cooker/domain/entities/cook_program.dart';
 import 'package:grainly/features/cooker/presentation/utils/cooker_presentation_x.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 
 class ProgramModeTile extends StatelessWidget {
   const ProgramModeTile({
@@ -55,7 +56,7 @@ class ProgramModeTile extends StatelessWidget {
               ),
               context.sp.md.h,
               Text(
-                program.shortName,
+                context.s.programShort(program.type),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: context.text.labelLarge?.copyWith(

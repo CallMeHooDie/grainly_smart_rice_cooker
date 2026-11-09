@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/router/app_router.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/widgets/bottom_bar_clearance.dart';
@@ -29,9 +29,9 @@ class ProgramsPage extends StatelessWidget {
             sliver: SliverList.list(
               children: [
                 sp.md.h,
-                const PageHeader(
-                  title: AppStrings.programsTitle,
-                  subtitle: AppStrings.programsSubtitle,
+                PageHeader(
+                  title: context.s.programsTitle,
+                  subtitle: context.s.programsSubtitle,
                 ),
                 sp.lg.h,
               ],

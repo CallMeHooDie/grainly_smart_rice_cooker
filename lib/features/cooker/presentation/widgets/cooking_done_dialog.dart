@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_gradients.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
-import 'package:grainly/features/cooker/domain/entities/program_catalog.dart';
 import 'package:grainly/features/history/domain/entities/cook_entry.dart';
 
 class CookingDoneDialog extends StatelessWidget {
@@ -20,7 +19,6 @@ class CookingDoneDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = context.colors;
     final text = context.text;
-    final program = ProgramCatalog.byType(entry.type);
 
     return Dialog(
       child: Padding(
@@ -58,20 +56,23 @@ class CookingDoneDialog extends StatelessWidget {
             ),
             context.sp.lg.h,
             Text(
-              AppStrings.riceReady,
+              context.s.riceReady,
               textAlign: TextAlign.center,
               style: text.titleLarge,
             ),
             context.sp.sm.h,
             Text(
-              AppStrings.finishedAfter(program.name, entry.minutes),
+              context.s.finishedAfter(
+                context.s.programName(entry.type),
+                entry.minutes,
+              ),
               textAlign: TextAlign.center,
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
             if (keepWarm) ...[
               context.sp.xs.h,
               Text(
-                AppStrings.keepWarmOn,
+                context.s.keepWarmOn,
                 textAlign: TextAlign.center,
                 style: text.bodySmall?.copyWith(color: scheme.secondary),
               ),
@@ -81,7 +82,7 @@ class CookingDoneDialog extends StatelessWidget {
               width: double.infinity,
               child: FilledButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: const Text(AppStrings.great),
+                child: Text(context.s.great),
               ),
             ),
           ],

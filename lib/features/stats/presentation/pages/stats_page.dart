@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/widgets/bottom_bar_clearance.dart';
 import 'package:grainly/core/widgets/page_header.dart';
@@ -24,16 +24,16 @@ class StatsPage extends StatelessWidget {
             sliver: SliverList.list(
               children: [
                 sp.md.h,
-                const PageHeader(
-                  title: AppStrings.activityTitle,
-                  subtitle: AppStrings.activitySubtitle,
+                PageHeader(
+                  title: context.s.activityTitle,
+                  subtitle: context.s.activitySubtitle,
                 ),
                 sp.lg.h,
                 const PeriodSwitch(),
                 sp.lg.h,
                 const StatsOverview(),
                 sp.xl.h,
-                const SectionHeader(title: AppStrings.recentActivity),
+                SectionHeader(title: context.s.recentActivity),
                 sp.md.h,
               ],
             ),

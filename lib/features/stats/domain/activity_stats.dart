@@ -1,18 +1,18 @@
 import 'package:equatable/equatable.dart';
-import 'package:grainly/core/constants/app_strings.dart';
 import 'package:grainly/core/utils/formatters.dart';
 import 'package:grainly/features/history/domain/entities/cook_entry.dart';
 
 enum StatsPeriod { week, month }
 
 class StatsBucket extends Equatable {
-  const StatsBucket(this.label, this.count);
+  const StatsBucket({required this.count, this.day, this.weeksAgo});
 
-  final String label;
   final int count;
+  final DateTime? day;
+  final int? weeksAgo;
 
   @override
-  List<Object?> get props => [label, count];
+  List<Object?> get props => [count, day, weeksAgo];
 }
 
 class ActivityStats extends Equatable {
@@ -50,13 +50,12 @@ class ActivityStats extends Equatable {
       for (var i = 0; i < 7; i++) {
         final day = DateTime(start.year, start.month, start.day + i);
         final count = inRange.where((item) => item.$2 == i).length;
-        buckets.add(StatsBucket(Formatters.weekdayShort(day), count));
+        buckets.add(StatsBucket(count: count, day: day));
       }
     } else {
       for (var week = 0; week < 4; week++) {
         final count = inRange.where((item) => item.$2 ~/ 7 == week).length;
-        final label = week == 3 ? AppStrings.thisWeek : '${3 - week}w ago';
-        buckets.add(StatsBucket(label, count));
+        buckets.add(StatsBucket(count: count, weeksAgo: 3 - week));
       }
     }
 

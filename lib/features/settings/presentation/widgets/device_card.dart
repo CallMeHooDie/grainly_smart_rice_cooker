@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:grainly/core/constants/app_assets.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/core/widgets/asset_image_box.dart';
@@ -37,9 +37,9 @@ class DeviceCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(AppStrings.deviceName, style: text.titleMedium),
+                    Text(context.s.deviceName, style: text.titleMedium),
                     Text(
-                      AppStrings.deviceModel,
+                      context.s.deviceProName,
                       style: text.bodySmall?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -57,7 +57,7 @@ class DeviceCard extends StatelessWidget {
                         ),
                         context.sp.sm.w,
                         Text(
-                          AppStrings.connected,
+                          context.s.connected,
                           style: text.labelSmall?.copyWith(
                             color: scheme.secondary,
                           ),
@@ -82,7 +82,7 @@ class DeviceCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  AppStrings.firmwareLabel,
+                  context.s.firmwareLabel,
                   style: text.bodyMedium?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
@@ -90,7 +90,7 @@ class DeviceCard extends StatelessWidget {
               ),
               TextButton(
                 onPressed: () => UpdateCheckDialog.show(context),
-                child: const Text(AppStrings.checkUpdates),
+                child: Text(context.s.checkUpdates),
               ),
             ],
           ),

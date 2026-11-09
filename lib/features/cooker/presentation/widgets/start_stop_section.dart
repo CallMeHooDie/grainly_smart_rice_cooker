@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/core/widgets/glow_button.dart';
@@ -20,9 +20,9 @@ class StartStopSection extends StatelessWidget {
         final running = phase != CookerPhase.idle;
 
         final hint = switch (phase) {
-          CookerPhase.idle => AppStrings.tapToStart,
-          CookerPhase.keepWarm => AppStrings.tapToTurnOff,
-          _ => AppStrings.tapToStop,
+          CookerPhase.idle => context.s.tapToStart,
+          CookerPhase.keepWarm => context.s.tapToTurnOff,
+          _ => context.s.tapToStop,
         };
 
         return Column(
@@ -30,7 +30,7 @@ class StartStopSection extends StatelessWidget {
             GlowButton(
               size: 76,
               icon: running ? Icons.stop_rounded : Icons.play_arrow_rounded,
-              label: running ? AppStrings.tapToStop : AppStrings.startCooking,
+              label: running ? context.s.tapToStop : context.s.startCooking,
               onPressed: () => runUnlessLocked(
                 context,
                 () => context.read<CookerCubit>().toggleRun(),

@@ -1,16 +1,28 @@
 import 'package:flutter/material.dart';
-
-import 'app_colors.dart';
+import 'package:grainly/core/l10n/app_language.dart';
+import 'package:grainly/core/theme/app_colors.dart';
 
 abstract final class AppTheme {
-  static const String fontFamily = 'Outfit';
-
-  static ThemeData dark() {
+  static ThemeData dark(AppLanguage language) {
     const scheme = AppColors.scheme;
+    final family = language.fontFamily;
+    final fallback = [language.fallbackFontFamily];
+
+    TextStyle style(double size, FontWeight weight, [Color? color]) {
+      return TextStyle(
+        fontFamily: family,
+        fontFamilyFallback: fallback,
+        fontSize: size,
+        fontWeight: weight,
+        color: color,
+      );
+    }
+
     final base = ThemeData(
       brightness: Brightness.dark,
       colorScheme: scheme,
-      fontFamily: fontFamily,
+      fontFamily: family,
+      fontFamilyFallback: fallback,
     );
 
     return base.copyWith(
@@ -19,12 +31,7 @@ abstract final class AppTheme {
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: scheme.surfaceContainerHighest,
-        contentTextStyle: TextStyle(
-          fontFamily: fontFamily,
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-          color: scheme.onSurface,
-        ),
+        contentTextStyle: style(14, FontWeight.w500, scheme.onSurface),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
       bottomSheetTheme: BottomSheetThemeData(
@@ -42,21 +49,13 @@ abstract final class AppTheme {
           foregroundColor: scheme.onPrimary,
           minimumSize: const Size(0, 48),
           shape: const StadiumBorder(),
-          textStyle: const TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: style(15, FontWeight.w600),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: scheme.secondary,
-          textStyle: const TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: style(14, FontWeight.w600),
         ),
       ),
       dividerTheme: DividerThemeData(

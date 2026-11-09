@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:grainly/core/theme/app_gradients.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/features/stats/domain/activity_stats.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 
 class ActivityBarChart extends StatelessWidget {
   const ActivityBarChart({super.key, required this.buckets});
@@ -32,7 +33,7 @@ class ActivityBarChart extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Text(
-                    '${buckets[i].count}',
+                    context.s.integer(buckets[i].count),
                     style: text.labelMedium?.copyWith(
                       color: i == buckets.length - 1
                           ? scheme.onSurface
@@ -64,7 +65,7 @@ class ActivityBarChart extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    buckets[i].label,
+                    _labelFor(context, buckets[i]),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: text.labelSmall?.copyWith(
@@ -77,5 +78,13 @@ class ActivityBarChart extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  static String _labelFor(BuildContext context, StatsBucket bucket) {
+    final s = context.s;
+    final day = bucket.day;
+    if (day != null) return s.weekdayShort(day);
+    final weeksAgo = bucket.weeksAgo ?? 0;
+    return weeksAgo == 0 ? s.thisWeek : s.weeksAgo(weeksAgo);
   }
 }

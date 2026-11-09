@@ -27,14 +27,13 @@ class CookerState extends Equatable {
   }
 
   final CookProgram program;
-
   final int minutes;
-
   final CookerSnapshot snapshot;
 
   final bool keepWarm;
   final bool eco;
   final bool childLock;
+
   final int completionToken;
   final CookEntry? lastEntry;
 

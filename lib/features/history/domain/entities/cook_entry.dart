@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:grainly/features/cooker/domain/entities/cook_program.dart';
 
+/// One finished cook in the history.
 class CookEntry extends Equatable {
   const CookEntry({
     required this.id,

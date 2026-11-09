@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:grainly/core/constants/app_config.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
-import 'package:grainly/core/utils/formatters.dart';
 import 'package:grainly/core/widgets/gradient_arc_dial.dart';
 import 'package:grainly/features/cooker/presentation/cubit/cooker_cubit.dart';
 import 'package:grainly/features/cooker/presentation/cubit/cooker_state.dart';
@@ -39,11 +38,11 @@ class CookerDialSection extends StatelessWidget {
                     context.read<CookerCubit>().setMinutesFromRatio(value)
                 : null,
             startLabel: snapshot.isCooking
-                ? AppStrings.dialStart
-                : '${AppConfig.minCookMinutes} ${AppStrings.minutesUnit}',
+                ? context.s.dialStart
+                : context.s.minutes(AppConfig.minCookMinutes),
             endLabel: snapshot.isCooking
-                ? AppStrings.dialDone
-                : '${AppConfig.maxCookMinutes} ${AppStrings.minutesUnit}',
+                ? context.s.dialDone
+                : context.s.minutes(AppConfig.maxCookMinutes),
             child: _DialCenter(state: state),
           ),
         );
@@ -62,21 +61,22 @@ class _DialCenter extends StatelessWidget {
     final text = context.text;
     final scheme = context.colors;
     final snapshot = state.snapshot;
+    final s = context.s;
 
-    var value = '${state.minutes}';
-    String? unit = AppStrings.minutesUnit;
-    var caption = AppStrings.cookTime;
+    var value = s.integer(state.minutes);
+    String? unit = s.minutesUnit;
+    var caption = s.cookTime;
     var fontSize = 64.0;
 
     if (snapshot.isCooking) {
-      value = Formatters.mmss(snapshot.remaining);
+      value = s.countdown(snapshot.remaining);
       unit = null;
-      caption = snapshot.phase.label;
+      caption = snapshot.phase.label(s);
       fontSize = 46;
     } else if (snapshot.isKeepingWarm) {
-      value = '${snapshot.temperature.round()}';
+      value = s.integer(snapshot.temperature.round());
       unit = '°C';
-      caption = snapshot.phase.label;
+      caption = snapshot.phase.label(s);
     }
 
     return Column(
@@ -96,7 +96,7 @@ class _DialCenter extends StatelessWidget {
             ),
             if (unit != null)
               Padding(
-                padding: const EdgeInsets.only(top: 10, left: 2),
+                padding: const EdgeInsetsDirectional.only(top: 10, start: 2),
                 child: Text(unit, style: text.titleMedium),
               ),
           ],

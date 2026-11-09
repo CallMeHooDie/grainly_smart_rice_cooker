@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/core/widgets/asset_image_box.dart';
@@ -49,10 +49,13 @@ class ProgramCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(program.name, style: text.titleMedium),
+                Text(
+                  context.s.programName(program.type),
+                  style: text.titleMedium,
+                ),
                 context.sp.xxs.h,
                 Text(
-                  program.description,
+                  context.s.programInfo(program.type),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: text.bodySmall?.copyWith(
@@ -66,12 +69,11 @@ class ProgramCard extends StatelessWidget {
                   children: [
                     _Chip(
                       icon: Icons.timer_outlined,
-                      label:
-                          '${program.defaultMinutes} ${AppStrings.minutesUnit}',
+                      label: context.s.minutes(program.defaultMinutes),
                     ),
                     _Chip(
                       icon: Icons.thermostat_rounded,
-                      label: '${program.temperature}°C',
+                      label: context.s.temperature(program.temperature),
                     ),
                   ],
                 ),
@@ -82,7 +84,7 @@ class ProgramCard extends StatelessWidget {
           GlowButton(
             size: 44,
             icon: Icons.play_arrow_rounded,
-            label: AppStrings.startCooking,
+            label: context.s.startCooking,
             onPressed: onStart,
           ),
         ],

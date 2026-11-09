@@ -7,6 +7,5 @@ abstract final class AppConfig {
 
   static const int ambientTemperature = 25;
   static const int keepWarmTemperature = 65;
-
   static const double ecoSaving = 0.15;
 }

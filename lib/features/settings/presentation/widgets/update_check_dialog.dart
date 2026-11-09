@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 
 class UpdateCheckDialog extends StatefulWidget {
   const UpdateCheckDialog({super.key});
@@ -51,9 +51,9 @@ class _UpdateCheckDialogState extends State<UpdateCheckDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(_done ? AppStrings.upToDate : AppStrings.checkingUpdates),
+      title: Text(_done ? context.s.upToDate : context.s.checkingUpdates),
       content: _done
-          ? const Text(AppStrings.upToDateInfo)
+          ? Text(context.s.upToDateInfo)
           : LinearProgressIndicator(
               value: _progress,
               borderRadius: BorderRadius.circular(8),
@@ -62,7 +62,7 @@ class _UpdateCheckDialogState extends State<UpdateCheckDialog> {
         if (_done)
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text(AppStrings.done),
+            child: Text(context.s.done),
           ),
       ],
     );

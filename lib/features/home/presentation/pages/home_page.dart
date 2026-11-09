@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/router/app_router.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/widgets/bottom_bar_clearance.dart';
@@ -34,14 +34,14 @@ class HomePage extends StatelessWidget {
                 const EnergyCard(),
                 sp.xl.h,
                 SectionHeader(
-                  title: AppStrings.quickControls,
-                  actionLabel: AppStrings.seeAll,
+                  title: context.s.quickControls,
+                  actionLabel: context.s.seeAll,
                   onAction: () => context.push(AppRoutes.cooker),
                 ),
                 sp.md.h,
                 const QuickControlsGrid(),
                 sp.xl.h,
-                const SectionHeader(title: AppStrings.quickStart),
+                SectionHeader(title: context.s.quickStart),
                 sp.md.h,
               ],
             ),

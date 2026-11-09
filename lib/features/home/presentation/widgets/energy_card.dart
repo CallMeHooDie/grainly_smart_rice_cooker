@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/router/app_router.dart';
 import 'package:grainly/core/theme/app_gradients.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
-import 'package:grainly/core/utils/formatters.dart';
 import 'package:grainly/core/widgets/surface_card.dart';
 import 'package:grainly/features/history/domain/entities/cook_entry.dart';
 import 'package:grainly/features/history/presentation/cubit/history_cubit.dart';
@@ -53,9 +52,9 @@ class EnergyCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('${Formatters.kwh(kwh)} kWh', style: text.titleMedium),
+                    Text(context.s.kwh(kwh), style: text.titleMedium),
                     Text(
-                      AppStrings.energyThisMonth,
+                      context.s.energyThisMonth,
                       style: text.bodySmall?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),

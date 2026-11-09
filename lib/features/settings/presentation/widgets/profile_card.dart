@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/core/widgets/circle_icon_button.dart';
@@ -21,6 +21,8 @@ class ProfileCard extends StatelessWidget {
     return BlocBuilder<SettingsCubit, SettingsState>(
       buildWhen: (previous, current) => previous.name != current.name,
       builder: (context, state) {
+        final name = state.name ?? context.s.defaultName;
+
         return SurfaceCard(
           padding: EdgeInsets.all(context.sp.lg),
           child: Row(
@@ -32,13 +34,13 @@ class ProfileCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      state.name,
+                      name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: text.titleLarge,
                     ),
                     Text(
-                      AppStrings.homeCook,
+                      context.s.homeCook,
                       style: text.bodySmall?.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
@@ -48,9 +50,9 @@ class ProfileCard extends StatelessWidget {
               ),
               CircleIconButton(
                 icon: Icons.edit_rounded,
-                tooltip: AppStrings.editName,
+                tooltip: context.s.editName,
                 background: scheme.surfaceContainerLowest,
-                onTap: () => EditNameDialog.show(context, state.name),
+                onTap: () => EditNameDialog.show(context, name),
               ),
             ],
           ),

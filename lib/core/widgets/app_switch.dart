@@ -33,7 +33,9 @@ class AppSwitch extends StatelessWidget {
           child: AnimatedAlign(
             duration: const Duration(milliseconds: 220),
             curve: Curves.easeOut,
-            alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+            alignment: value
+                ? AlignmentDirectional.centerEnd
+                : AlignmentDirectional.centerStart,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 220),
               width: 20,

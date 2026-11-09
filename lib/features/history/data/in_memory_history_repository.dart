@@ -5,6 +5,8 @@ import 'package:grainly/features/cooker/domain/entities/program_catalog.dart';
 import 'package:grainly/features/history/domain/entities/cook_entry.dart';
 import 'package:grainly/features/history/domain/repositories/history_repository.dart';
 
+/// Keeps history in memory, seeded with about five weeks of sample cooks so
+/// the Activity screen has something to show on first launch.
 class InMemoryHistoryRepository implements HistoryRepository {
   InMemoryHistoryRepository() {
     _entries.addAll(_seed(DateTime.now()));

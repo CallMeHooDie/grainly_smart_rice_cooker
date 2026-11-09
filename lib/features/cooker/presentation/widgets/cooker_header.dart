@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/core/widgets/circle_icon_button.dart';
@@ -28,13 +28,13 @@ class CookerHeader extends StatelessWidget {
         children: [
           CircleIconButton(
             icon: Icons.arrow_back_ios_new_rounded,
-            tooltip: AppStrings.back,
+            tooltip: context.s.back,
             onTap: () => context.pop(),
           ),
           Expanded(
             child: Column(
               children: [
-                Text(AppStrings.riceCooker, style: text.titleLarge),
+                Text(context.s.riceCooker, style: text.titleLarge),
                 context.sp.xxs.h,
                 BlocBuilder<CookerCubit, CookerState>(
                   buildWhen: (previous, current) =>
@@ -57,7 +57,7 @@ class CookerHeader extends StatelessWidget {
                         ),
                         context.sp.sm.w,
                         Text(
-                          phase.label,
+                          phase.label(context.s),
                           style: text.bodySmall?.copyWith(
                             color: scheme.onSurfaceVariant,
                           ),
@@ -71,7 +71,7 @@ class CookerHeader extends StatelessWidget {
           ),
           CircleIconButton(
             icon: Icons.tune_rounded,
-            tooltip: AppStrings.cookerOptions,
+            tooltip: context.s.cookerOptions,
             onTap: () => CookerOptionsSheet.show(context),
           ),
         ],

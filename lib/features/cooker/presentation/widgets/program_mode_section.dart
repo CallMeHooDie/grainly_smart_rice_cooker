@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/features/cooker/domain/entities/program_catalog.dart';
@@ -25,7 +25,6 @@ class _ProgramModeSectionState extends State<ProgramModeSection> {
   @override
   void initState() {
     super.initState();
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_controller.hasClients) return;
       final selected = context.read<CookerCubit>().state.program;
@@ -57,13 +56,15 @@ class _ProgramModeSectionState extends State<ProgramModeSection> {
         return Column(
           children: [
             Text(
-              AppStrings.mode,
+              context.s.mode,
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
             ),
             context.sp.xs.h,
             Text(
-              state.program.name.toUpperCase(),
-              style: text.titleLarge?.copyWith(letterSpacing: 0.6),
+              context.s.programName(state.program.type).toUpperCase(),
+              style: text.titleLarge?.copyWith(
+                letterSpacing: context.tracking(0.6),
+              ),
             ),
             context.sp.lg.h,
             SizedBox(

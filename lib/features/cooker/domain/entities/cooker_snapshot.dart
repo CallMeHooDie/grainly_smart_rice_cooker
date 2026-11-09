@@ -18,6 +18,7 @@ class CookerSnapshot extends Equatable {
         powerWatts = 0;
 
   final CookerPhase phase;
+
   final double temperature;
   final Duration remaining;
   final Duration total;

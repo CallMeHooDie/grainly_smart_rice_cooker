@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/features/home/presentation/widgets/add_device_sheet.dart';
@@ -22,11 +22,11 @@ class GreetingSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              BlocSelector<SettingsCubit, SettingsState, String>(
+              BlocSelector<SettingsCubit, SettingsState, String?>(
                 selector: (state) => state.name,
                 builder: (context, name) {
                   return Text(
-                    AppStrings.greeting(name),
+                    context.s.greeting(name ?? context.s.defaultName),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: text.titleLarge,
@@ -35,7 +35,7 @@ class GreetingSection extends StatelessWidget {
               ),
               context.sp.xxs.h,
               Text(
-                AppStrings.welcomeBack,
+                context.s.welcomeBack,
                 style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
               ),
             ],
@@ -54,7 +54,7 @@ class GreetingSection extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    AppStrings.addDevice,
+                    context.s.addDevice,
                     style: text.labelLarge?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),

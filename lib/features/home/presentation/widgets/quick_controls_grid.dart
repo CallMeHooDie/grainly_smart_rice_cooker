@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:grainly/core/constants/app_config.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/router/app_router.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/features/cooker/domain/entities/cooker_snapshot.dart';
@@ -26,10 +26,10 @@ class QuickControlsGrid extends StatelessWidget {
 
         final cooker = DeviceTile(
           icon: Icons.rice_bowl_rounded,
-          label: AppStrings.kitchen,
-          title: AppStrings.riceCooker,
-          value: '${snapshot.temperature.round()}°C',
-          caption: snapshot.phase.label,
+          label: context.s.kitchen,
+          title: context.s.riceCooker,
+          value: context.s.temperature(snapshot.temperature),
+          caption: snapshot.phase.label(context.s),
           active: snapshot.phase != CookerPhase.idle,
           onTap: () => context.push(AppRoutes.cooker),
           onToggle: (on) => runUnlessLocked(context, () {
@@ -43,10 +43,10 @@ class QuickControlsGrid extends StatelessWidget {
 
         final keepWarm = DeviceTile(
           icon: Icons.whatshot_rounded,
-          label: AppStrings.labelAuto,
-          title: AppStrings.keepWarm,
-          value: '${AppConfig.keepWarmTemperature}°C',
-          caption: AppStrings.afterCooking,
+          label: context.s.labelAuto,
+          title: context.s.keepWarm,
+          value: context.s.temperature(AppConfig.keepWarmTemperature),
+          caption: context.s.afterCooking,
           active: state.keepWarm,
           onTap: () => runUnlessLocked(
             context,
@@ -58,12 +58,10 @@ class QuickControlsGrid extends StatelessWidget {
 
         final eco = DeviceTile(
           icon: Icons.eco_rounded,
-          label: AppStrings.labelEnergy,
-          title: AppStrings.ecoMode,
-          value: state.eco
-              ? '-${(AppConfig.ecoSaving * 100).round()}%'
-              : AppStrings.stateOff,
-          caption: AppStrings.powerUse,
+          label: context.s.labelEnergy,
+          title: context.s.ecoMode,
+          value: state.eco ? context.s.ecoSavingValue : context.s.stateOff,
+          caption: context.s.ecoCaption,
           active: state.eco,
           onTap: () => runUnlessLocked(context, () => cubit.setEco(!state.eco)),
           onToggle: (on) => runUnlessLocked(context, () => cubit.setEco(on)),
@@ -71,10 +69,10 @@ class QuickControlsGrid extends StatelessWidget {
 
         final lock = DeviceTile(
           icon: state.childLock ? Icons.lock_rounded : Icons.lock_open_rounded,
-          label: AppStrings.labelSafety,
-          title: AppStrings.childLock,
-          value: state.childLock ? AppStrings.stateOn : AppStrings.stateOff,
-          caption: state.childLock ? AppStrings.locked : AppStrings.unlocked,
+          label: context.s.labelSafety,
+          title: context.s.childLock,
+          value: state.childLock ? context.s.stateOn : context.s.stateOff,
+          caption: state.childLock ? context.s.locked : context.s.unlocked,
           active: state.childLock,
           onTap: () => cubit.setChildLock(!state.childLock),
           onToggle: cubit.setChildLock,

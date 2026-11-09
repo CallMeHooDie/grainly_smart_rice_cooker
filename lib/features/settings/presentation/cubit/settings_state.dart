@@ -2,12 +2,12 @@ import 'package:equatable/equatable.dart';
 
 class SettingsState extends Equatable {
   const SettingsState({
-    this.name = 'Hossein',
+    this.name,
     this.notifications = true,
     this.sounds = true,
   });
 
-  final String name;
+  final String? name;
   final bool notifications;
   final bool sounds;
 

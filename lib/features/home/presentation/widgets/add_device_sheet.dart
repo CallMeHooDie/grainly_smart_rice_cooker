@@ -2,7 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:grainly/core/constants/app_assets.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/core/widgets/asset_image_box.dart';
@@ -22,21 +23,23 @@ class AddDeviceSheet extends StatefulWidget {
 }
 
 class _FoundDevice {
-  const _FoundDevice(this.name, this.alreadyConnected);
+  const _FoundDevice({required this.isPro, required this.alreadyConnected});
 
-  final String name;
+  final bool isPro;
   final bool alreadyConnected;
+
+  String nameOf(AppStrings s) => isPro ? s.deviceProName : s.deviceMiniName;
 }
 
 class _AddDeviceSheetState extends State<AddDeviceSheet> {
   static const List<_FoundDevice> _devices = [
-    _FoundDevice('Grainly Pro 5L', true),
-    _FoundDevice('Grainly Mini 3L', false),
+    _FoundDevice(isPro: true, alreadyConnected: true),
+    _FoundDevice(isPro: false, alreadyConnected: false),
   ];
 
   Timer? _timer;
   bool _scanning = true;
-  String? _connecting;
+  _FoundDevice? _connecting;
 
   @override
   void initState() {
@@ -52,14 +55,16 @@ class _AddDeviceSheetState extends State<AddDeviceSheet> {
     super.dispose();
   }
 
-  void _connect(String name) {
-    setState(() => _connecting = name);
+  void _connect(_FoundDevice device) {
+    setState(() => _connecting = device);
     _timer = Timer(const Duration(milliseconds: 1500), () {
       if (!mounted) return;
       final messenger = ScaffoldMessenger.of(context);
       Navigator.of(context).pop();
       messenger.showSnackBar(
-        SnackBar(content: Text(AppStrings.deviceAdded(name))),
+        SnackBar(
+          content: Text(context.s.deviceAdded(device.nameOf(context.s))),
+        ),
       );
     });
   }
@@ -71,7 +76,7 @@ class _AddDeviceSheetState extends State<AddDeviceSheet> {
 
     return SafeArea(
       child: Padding(
-        padding: EdgeInsets.fromLTRB(
+        padding: EdgeInsetsDirectional.fromSTEB(
           context.sp.lg,
           0,
           context.sp.lg,
@@ -81,7 +86,7 @@ class _AddDeviceSheetState extends State<AddDeviceSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(AppStrings.addDevice, style: text.titleLarge),
+            Text(context.s.addDevice, style: text.titleLarge),
             context.sp.md.h,
             if (_scanning)
               Padding(
@@ -92,7 +97,7 @@ class _AddDeviceSheetState extends State<AddDeviceSheet> {
                       const CircularProgressIndicator(),
                       context.sp.lg.h,
                       Text(
-                        AppStrings.scanning,
+                        context.s.scanning,
                         style: text.bodyMedium?.copyWith(
                           color: scheme.onSurfaceVariant,
                         ),
@@ -103,7 +108,7 @@ class _AddDeviceSheetState extends State<AddDeviceSheet> {
               )
             else ...[
               Text(
-                AppStrings.foundDevices,
+                context.s.foundDevices,
                 style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
               ),
               context.sp.sm.h,
@@ -118,7 +123,7 @@ class _AddDeviceSheetState extends State<AddDeviceSheet> {
   Widget _deviceRow(BuildContext context, _FoundDevice device) {
     final scheme = context.colors;
     final text = context.text;
-    final busy = _connecting == device.name;
+    final busy = _connecting == device;
 
     Widget trailing;
     if (device.alreadyConnected) {
@@ -131,8 +136,8 @@ class _AddDeviceSheetState extends State<AddDeviceSheet> {
       );
     } else {
       trailing = TextButton(
-        onPressed: _connecting == null ? () => _connect(device.name) : null,
-        child: const Text(AppStrings.connect),
+        onPressed: _connecting == null ? () => _connect(device) : null,
+        child: Text(context.s.connect),
       );
     }
 
@@ -156,11 +161,11 @@ class _AddDeviceSheetState extends State<AddDeviceSheet> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(device.name, style: text.titleSmall),
+                Text(device.nameOf(context.s), style: text.titleSmall),
                 Text(
                   device.alreadyConnected
-                      ? AppStrings.alreadyConnected
-                      : AppStrings.readyToPair,
+                      ? context.s.alreadyConnected
+                      : context.s.readyToPair,
                   style: text.bodySmall?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),

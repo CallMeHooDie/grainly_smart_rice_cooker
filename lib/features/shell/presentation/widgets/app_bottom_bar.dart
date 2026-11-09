@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/core/widgets/glow_button.dart';
 
 class _NavItem {
-  const _NavItem(this.icon, this.activeIcon, this.label);
+  const _NavItem(this.icon, this.activeIcon);
 
   final IconData icon;
   final IconData activeIcon;
-  final String label;
 }
 
 class AppBottomBar extends StatelessWidget {
@@ -29,23 +29,18 @@ class AppBottomBar extends StatelessWidget {
   static const double _lift = 28;
 
   static const List<_NavItem> _items = [
-    _NavItem(Icons.home_rounded, Icons.home_rounded, AppStrings.navHome),
-    _NavItem(
-      Icons.restaurant_menu_rounded,
-      Icons.restaurant_menu_rounded,
-      AppStrings.navPrograms,
-    ),
-    _NavItem(
-      Icons.bar_chart_rounded,
-      Icons.bar_chart_rounded,
-      AppStrings.navActivity,
-    ),
-    _NavItem(
-      Icons.settings_outlined,
-      Icons.settings_rounded,
-      AppStrings.navSettings,
-    ),
+    _NavItem(Icons.home_rounded, Icons.home_rounded),
+    _NavItem(Icons.restaurant_menu_rounded, Icons.restaurant_menu_rounded),
+    _NavItem(Icons.bar_chart_rounded, Icons.bar_chart_rounded),
+    _NavItem(Icons.settings_outlined, Icons.settings_rounded),
   ];
+
+  static String _labelFor(AppStrings s, int index) => switch (index) {
+        0 => s.navHome,
+        1 => s.navPrograms,
+        2 => s.navActivity,
+        _ => s.navSettings,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +50,7 @@ class AppBottomBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(sp.lg, 0, sp.lg, sp.md),
+        padding: EdgeInsetsDirectional.fromSTEB(sp.lg, 0, sp.lg, sp.md),
         child: SizedBox(
           height: _barHeight + _lift,
           child: Stack(
@@ -91,7 +86,7 @@ class AppBottomBar extends StatelessWidget {
                 child: GlowButton(
                   size: 64,
                   icon: Icons.rice_bowl_rounded,
-                  label: AppStrings.startCooking,
+                  label: context.s.startCooking,
                   onPressed: onCookTap,
                 ),
               ),
@@ -111,7 +106,7 @@ class AppBottomBar extends StatelessWidget {
       child: Semantics(
         button: true,
         selected: selected,
-        label: item.label,
+        label: _labelFor(context.s, index),
         child: InkResponse(
           radius: 32,
           onTap: () {

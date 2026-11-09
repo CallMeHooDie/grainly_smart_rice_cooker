@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
 import 'package:grainly/features/settings/presentation/cubit/settings_cubit.dart';
 
@@ -45,7 +45,7 @@ class _EditNameDialogState extends State<EditNameDialog> {
     final scheme = context.colors;
 
     return AlertDialog(
-      title: const Text(AppStrings.editName),
+      title: Text(context.s.editName),
       content: TextField(
         controller: _controller,
         autofocus: true,
@@ -54,7 +54,7 @@ class _EditNameDialogState extends State<EditNameDialog> {
         textInputAction: TextInputAction.done,
         onSubmitted: (_) => _save(),
         decoration: InputDecoration(
-          hintText: AppStrings.nameHint,
+          hintText: context.s.nameHint,
           filled: true,
           fillColor: scheme.surfaceContainerHighest,
           border: OutlineInputBorder(
@@ -66,9 +66,9 @@ class _EditNameDialogState extends State<EditNameDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text(AppStrings.cancel),
+          child: Text(context.s.cancel),
         ),
-        FilledButton(onPressed: _save, child: const Text(AppStrings.save)),
+        FilledButton(onPressed: _save, child: Text(context.s.save)),
       ],
     );
   }

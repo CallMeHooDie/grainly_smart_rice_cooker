@@ -208,6 +208,7 @@ class _DialPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final g = geometry;
     final arcRect = Rect.fromCircle(center: g.center, radius: g.arcRadius);
+
     final glowRect = Rect.fromCircle(
       center: g.center,
       radius: g.arcRadius * 1.1,

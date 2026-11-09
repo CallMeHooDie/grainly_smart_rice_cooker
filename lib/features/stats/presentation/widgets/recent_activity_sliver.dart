@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/theme/theme_extensions.dart';
-import 'package:grainly/core/utils/formatters.dart';
 import 'package:grainly/core/widgets/surface_card.dart';
-import 'package:grainly/features/cooker/domain/entities/program_catalog.dart';
 import 'package:grainly/features/cooker/presentation/utils/cooker_presentation_x.dart';
 import 'package:grainly/features/history/domain/entities/cook_entry.dart';
 import 'package:grainly/features/history/presentation/cubit/history_cubit.dart';
@@ -50,7 +48,6 @@ class _HistoryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = context.colors;
     final text = context.text;
-    final program = ProgramCatalog.byType(entry.type);
 
     return SurfaceCard(
       padding: EdgeInsets.all(context.sp.md),
@@ -71,10 +68,9 @@ class _HistoryTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(program.name, style: text.titleSmall),
+                Text(context.s.programName(entry.type), style: text.titleSmall),
                 Text(
-                  '${Formatters.dayLabel(entry.startedAt, now)}, '
-                  '${Formatters.time(entry.startedAt)}',
+                  context.s.dayAndTime(entry.startedAt, now),
                   style: text.bodySmall?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
@@ -85,12 +81,9 @@ class _HistoryTile extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
+              Text(context.s.minutes(entry.minutes), style: text.titleSmall),
               Text(
-                '${entry.minutes} ${AppStrings.minutesUnit}',
-                style: text.titleSmall,
-              ),
-              Text(
-                '${entry.energyKwh.toStringAsFixed(2)} kWh',
+                context.s.kwh(entry.energyKwh, fractionDigits: 2),
                 style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
               ),
             ],
@@ -115,10 +108,10 @@ class _EmptyState extends StatelessWidget {
         children: [
           Icon(Icons.rice_bowl_rounded, size: 40, color: scheme.outline),
           context.sp.md.h,
-          Text(AppStrings.noCooksYet, style: text.titleMedium),
+          Text(context.s.noCooksYet, style: text.titleMedium),
           context.sp.xs.h,
           Text(
-            AppStrings.noCooksHint,
+            context.s.noCooksHint,
             textAlign: TextAlign.center,
             style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           ),

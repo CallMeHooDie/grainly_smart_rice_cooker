@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:grainly/core/constants/app_strings.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 import 'package:grainly/core/theme/app_spaces.dart';
 import 'package:grainly/core/widgets/surface_card.dart';
 import 'package:grainly/core/widgets/toggle_row.dart';
@@ -25,16 +25,16 @@ class PreferencesCard extends StatelessWidget {
             children: [
               ToggleRow(
                 icon: Icons.notifications_rounded,
-                title: AppStrings.notificationsTitle,
-                subtitle: AppStrings.notificationsInfo,
+                title: context.s.notificationsTitle,
+                subtitle: context.s.notificationsInfo,
                 value: state.notifications,
                 onChanged: cubit.setNotifications,
               ),
               const Divider(),
               ToggleRow(
                 icon: Icons.volume_up_rounded,
-                title: AppStrings.soundsTitle,
-                subtitle: AppStrings.soundsInfo,
+                title: context.s.soundsTitle,
+                subtitle: context.s.soundsInfo,
                 value: state.sounds,
                 onChanged: cubit.setSounds,
               ),

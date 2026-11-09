@@ -9,6 +9,7 @@ import 'package:grainly/features/cooker/domain/entities/cook_program.dart';
 import 'package:grainly/features/cooker/domain/entities/program_catalog.dart';
 import 'package:grainly/features/cooker/presentation/cubit/cooker_cubit.dart';
 import 'package:grainly/features/cooker/presentation/utils/cooker_presentation_x.dart';
+import 'package:grainly/core/l10n/l10n_extensions.dart';
 
 class QuickStartRow extends StatelessWidget {
   const QuickStartRow({super.key});
@@ -80,13 +81,13 @@ class _ProgramPoster extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    program.name,
+                    context.s.programName(program.type),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: text.titleSmall,
                   ),
                   Text(
-                    '${program.defaultMinutes} min',
+                    context.s.minutes(program.defaultMinutes),
                     style: text.bodySmall?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
